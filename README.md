@@ -34,16 +34,17 @@
 
 Add to your `pubspec.yaml`:
 
-```bash
-flutter pub add flutter_language_select
-```
-
-or
-
 ```yaml
 dependencies:
   flutter_language_select: ^0.0.2
 ```
+
+or
+
+```bash
+flutter pub add flutter_language_select
+```
+
 Then import it:
 
 ```dart
