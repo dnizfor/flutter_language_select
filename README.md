@@ -23,6 +23,7 @@
   * Title colors (`titleColor`, `selectedTitleColor`)
   * Custom trailing icon (`trailing`)
 * 📌 Support for initial selected language (`initialLanguageCode`).
+* 🔎 Filter the list with `allowedLanguageCodes`.
 * 🔄 Callback function `onSelect` returns **language code** and **name**.
 * 🚀 Automatically scrolls to the initially selected language.
 * 🌍 141 Supported Languages  [See supported languages](#-supported-languages)
@@ -36,7 +37,7 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_language_select: ^0.0.2
+  flutter_language_select: ^1.0.3
 ```
 
 or
@@ -61,6 +62,7 @@ FlutterLanguageSelect(
     print("Selected language: $name ($code)");
   },
   initialLanguageCode: "en", // Pre-selected language 
+  allowedLanguageCodes: const ["en", "tr", "zh_CN"], // Optional filter
   tileColor: Colors.white,
   selectedTileColor: Colors.blue.shade50,
   borderColor: Colors.grey.shade300,
@@ -89,6 +91,7 @@ FlutterLanguageSelect(
 | `selectedTitleColor`  | Color    | `Colors.blue`            | Title color of the selected card.            |
 | `trailing`            | Icon     | `Icon(Icons.check, ...)` | Icon displayed on the selected card.         |
 | `initialLanguageCode` | String   | `''`                     | Language code to be pre-selected.            |
+| `allowedLanguageCodes`| List<String>? | `null`                | Codes to display. `null` shows all languages.|
 
 ---
 ## 🌍 Supported Languages
@@ -162,7 +165,7 @@ FlutterLanguageSelect(
 | Kirghiz                  | ky     | Yoruba               | yo     |
 | Latin                    | la     | Yucateco             | yua    |
 | Luxembourgish            | lb     | Chinese - Traditional| zh_TW  |
-| Ganda                    | lg     | Chinese              | zh     |
+| Ganda                    | lg     | Chinese - Simplified | zh_CN  |
 | Lingala                  | ln     | Zulu                 | zu     |
 
 ---

@@ -14,6 +14,7 @@ class FlutterLanguageSelect extends StatefulWidget {
     this.selectedTitleColor = Colors.blue,
     this.trailing = const Icon(Icons.check, color: Colors.blue, size: 30),
     this.initialLanguageCode = '',
+    this.allowedLanguageCodes,
   });
   final Function onSelect;
   final Color tileColor;
@@ -24,32 +25,35 @@ class FlutterLanguageSelect extends StatefulWidget {
   final Color selectedTitleColor;
   final Icon trailing;
   final String initialLanguageCode;
+  final List<String>? allowedLanguageCodes;
 
   @override
   State<FlutterLanguageSelect> createState() => _FlutterLanguageSelectState();
 }
 
 class _FlutterLanguageSelectState extends State<FlutterLanguageSelect> {
-  List languages = [];
+  List<Map<String, String>> languages = [];
   String selectedLanguageCode = '';
   final ScrollController controller = ScrollController();
   final double itemHeight = 100.0;
   @override
   void initState() {
     super.initState();
-    setState(() {
-      languages = Utils.languagesData;
-    });
+    languages = Utils.filterLanguages(widget.allowedLanguageCodes);
     if (widget.initialLanguageCode != '') {
-      setState(() {
-        selectedLanguageCode = widget.initialLanguageCode;
-      });
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final int index = languages.indexWhere(
-          (data) => data['code'] == widget.initialLanguageCode,
-        );
-        controller.jumpTo(index * itemHeight);
-      });
+      final int index = languages.indexWhere(
+        (data) =>
+            data['code']?.toLowerCase() ==
+            widget.initialLanguageCode.toLowerCase(),
+      );
+      if (index >= 0) {
+        selectedLanguageCode = languages[index]['code']!;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (controller.hasClients) {
+            controller.jumpTo(index * itemHeight);
+          }
+        });
+      }
     }
   }
 
@@ -64,12 +68,12 @@ class _FlutterLanguageSelectState extends State<FlutterLanguageSelect> {
           controller: controller,
           itemBuilder: (builderContext, index) {
             return LanguageCard(
-              title: languages[index]['name'],
-              code: languages[index]['code'],
+              title: languages[index]['name']!,
+              code: languages[index]['code']!,
               isSelected: selectedLanguageCode == languages[index]['code'],
               onPress: () {
                 setState(() {
-                  selectedLanguageCode = languages[index]['code'];
+                  selectedLanguageCode = languages[index]['code']!;
                 });
                 widget.onSelect(
                   languages[index]['code'],
@@ -89,5 +93,11 @@ class _FlutterLanguageSelectState extends State<FlutterLanguageSelect> {
         ),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
   }
 }

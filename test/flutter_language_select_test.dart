@@ -1,12 +1,18 @@
-// import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_language_select/utils/utils.dart';
+import 'package:flutter_test/flutter_test.dart';
 
-// import 'package:flutter_language_select/flutter_language_select.dart';
+void main() {
+  test('filters languages by code without case sensitivity', () {
+    final languages = Utils.filterLanguages(['EN', 'zh_cn']);
 
-// void main() {
-//   test('adds one to input values', () {
-//     final calculator = Calculator();
-//     expect(calculator.addOne(2), 3);
-//     expect(calculator.addOne(-7), -6);
-//     expect(calculator.addOne(0), 1);
-//   });
-// }
+    expect(languages.map((language) => language['code']), ['en', 'zh_CN']);
+  });
+
+  test('uses zh_CN for Simplified Chinese', () {
+    expect(Utils.getLanguageFromCode('zh_CN'), 'Chinese - Simplified');
+    expect(
+      Utils.languagesData.any((language) => language['code'] == 'zh'),
+      isFalse,
+    );
+  });
+}

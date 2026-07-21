@@ -37,7 +37,11 @@ class _LanguageCardState extends State<LanguageCard> {
     return ListTile(
       minTileHeight: 100,
       leading: LanguageFlag(
-        language: Language.fromCode(widget.code),
+        // dash_flags 0.1.1 does not define zh_CN. Its zh asset is the
+        // Simplified Chinese flag, so map the public locale code to it.
+        language: Language.fromCode(
+          widget.code == 'zh_CN' ? 'zh' : widget.code,
+        ),
         height: 50,
       ),
       tileColor: widget.isSelected

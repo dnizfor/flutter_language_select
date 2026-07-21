@@ -136,9 +136,27 @@ class Utils {
     {"name": "Yoruba", "code": "yo"},
     {"name": "Yucateco", "code": "yua"},
     {"name": "Chinese - Traditional", "code": "zh_TW"},
-    {"name": "Chinese", "code": "zh"},
+    {"name": "Chinese - Simplified", "code": "zh_CN"},
     {"name": "Zulu", "code": "zu"},
   ];
+
+  static List<Map<String, String>> filterLanguages(
+    List<String>? allowedLanguageCodes,
+  ) {
+    if (allowedLanguageCodes == null) {
+      return List<Map<String, String>>.from(languagesData);
+    }
+
+    final allowedCodes = allowedLanguageCodes
+        .map((code) => code.toLowerCase())
+        .toSet();
+    return languagesData
+        .where(
+          (language) => allowedCodes.contains(language['code']!.toLowerCase()),
+        )
+        .toList();
+  }
+
   static String getLanguageFromCode(String languageCode) {
     for (var item in languagesData) {
       if (item['code'] == languageCode) {
